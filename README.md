@@ -67,6 +67,26 @@ Run the server on your own machine — it speaks **stdio** by default and talks 
 >
 > This package speaks **stdio** only. `--transport http` was removed in 2.0.0. Use the hosted endpoint above. The local server has no OAuth. It does filter tools by the key's scopes.
 
+## 🎙️ Build an agent from one prompt
+
+The `rymi-voice-agent` skill teaches your AI client the whole path: it asks you a few questions in one message, builds and publishes the agent with a native voice, gives you a browser link to talk to it, puts it on a phone number and places a test call to your phone. It asks before anything that costs money.
+
+**Claude Code** (installs the skill and connects the hosted server in one step):
+
+```
+/plugin install rymi --marketplace rymi-live/rymi-mcp
+```
+
+**Other agents** (Cursor, Codex, Gemini CLI and others that read skills):
+
+```bash
+npx skills add rymi-live/rymi-mcp
+```
+
+Then ask: *"Make a voice agent for Sharma Dental Clinic in Lucknow that answers in Hindi and English and books appointments. Call me on +919812345678 to test it."*
+
+A phone number needs your own carrier (Plivo, Twilio, Telnyx or Vonage) connected in Studio under **Numbers**. Until then, the skill gives you the browser link and a test call from the shared test line.
+
 ## 🧰 Tools
 
 <table>

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rymi": {
+      "type": "http",
+      "url": "https://mcp.rymi.live/mcp"
+    }
+  }
+}

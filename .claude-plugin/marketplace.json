@@ -1,0 +1,11 @@
+{
+  "name": "rymi",
+  "owner": { "name": "Rymi", "url": "https://rymi.live" },
+  "plugins": [
+    {
+      "name": "rymi",
+      "source": "./",
+      "description": "Build a Rymi voice agent from one prompt: agent, native voice, phone number and a test call."
+    }
+  ]
+}
