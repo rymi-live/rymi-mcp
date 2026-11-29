@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- New `rymi-voice-agent` skill and Claude Code plugin. `/plugin install rymi --marketplace rymi-live/rymi-mcp` connects the hosted server and teaches the client to build, publish, number and test-call an agent from one request. Other agents: `npx skills add rymi-live/rymi-mcp`.
+- The server serves the `voice-agent` skill over the MCP skills extension (`io.modelcontextprotocol/skills`: `skills/list`, `skills/get`, and `skill://voice-agent/SKILL.md` through `resources/read`). Clients that support it, such as Claude Code 2.1.332 and later, load the skill on connect, with no install.
+- New `voice-agent` skill and Claude Code plugin. `/plugin install rymi --marketplace rymi-live/rymi-mcp` connects the hosted server and teaches the client to build, publish, number and test-call an agent from one request. Other agents: `npx skills add rymi-live/rymi-mcp`.
 
 ## 2.21.0
 

@@ -1,7 +1,7 @@
 {
   "name": "rymi",
   "version": "1.0.0",
-  "description": "Build a Rymi voice agent from one prompt: agent, native voice, phone number and a test call to your phone. Connects the hosted Rymi MCP server and adds the rymi-voice-agent skill.",
+  "description": "Build a Rymi voice agent from one prompt: agent, native voice, phone number and a test call to your phone. Connects the hosted Rymi MCP server and adds the voice-agent skill.",
   "author": { "name": "Rymi", "url": "https://rymi.live" },
   "homepage": "https://docs.rymi.live/api/mcp",
   "repository": "https://github.com/rymi-live/rymi-mcp",

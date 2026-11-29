@@ -1,5 +1,5 @@
 ---
-name: rymi-voice-agent
+name: voice-agent
 description: Use when someone asks to build, set up or launch a voice agent, AI receptionist, phone bot or calling agent on Rymi, to put an agent on a phone number, or to test-call an agent, and the Rymi MCP tools (create_agent, publish_agent, create_call) are available or should be.
 ---
 

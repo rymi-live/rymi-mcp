@@ -6,6 +6,7 @@ import {
     opsToolCatalog,
     opsToolResult,
     opsWidgets,
+    registerOpsSkills,
     toolAnnotations,
     toolWidgetMeta,
     withWorkspaceParam,
@@ -86,6 +87,10 @@ export async function createServer(
             contents: [{ uri: widget.uri, mimeType: MCP_APP_MIME, text: widget.html, _meta: widget.meta }],
         }));
     }
+
+    // Skills over MCP (io.modelcontextprotocol/skills): connecting the server
+    // is enough for clients that support it to load the voice-agent skill.
+    registerOpsSkills(server);
 
     return server;
 }
