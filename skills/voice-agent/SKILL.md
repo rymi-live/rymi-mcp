@@ -140,6 +140,7 @@ End with one short block:
 | Asking questions one at a time | One message, then build. |
 | Goal written under `persona` | Use `playbook.closingCTA` and `playbook.fallbackCTA`. |
 | Hindi written in Roman letters in the opener or prompt | Write it in Devanagari. The agent copies its own script. |
+| English words written in Devanagari, or pure formal Hindi | Speak Hinglish: Hindi words in Devanagari, English words in English ([speech.md](references/speech.md)). |
 | English in a US or UK accent for Indian callers | Use `en-IN` and an Indian voice. A realtime SKU's English isn't Indian. |
 | Building custom when a managed SKU covers the languages | Start with `list_managed_skus`; custom is for languages no SKU covers. |
 | Switching an existing agent to managed with `update_agent` | It ignores the kind. Use `apply_managed_sku`, then `publish_agent`. |

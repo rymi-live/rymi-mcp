@@ -32,9 +32,18 @@ A managed agent already has a native voice from its SKU. This section is for cus
 
 The LLM copies the script it has already used. An opener written in Roman Hindi ("Namaste, main Aarohi bol rahi hoon") makes later replies Roman too, and many Indic voices read Roman Hindi as English. In one production agent, a Roman opener gave Roman Hindi in 60% of replies. The Devanagari opener alone cut that to 7%, and adding a script rule took it to 1%.
 
-- Write `playbook.opener` in the native script: "नमस्ते, शर्मा डेंटल क्लिनिक से प्रिया बोल रही हूँ। मैं आपकी क्या मदद कर सकती हूँ?"
+- Write `playbook.opener` in the native script: "नमस्ते, शर्मा डेंटल क्लिनिक से प्रिया बोल रही हूँ। मैं आपकी क्या मदद कर सकती हूँ?" For Hindi callers, prefer the Hinglish form below.
 - Put the rule in `persona.toneOverride`, after the speaking style: "Warm and brief. Write every Hindi word in Devanagari, never in Roman letters. Keep English words, names, numbers and email addresses as they are."
 - Use the same pattern for Kannada (ಕನ್ನಡ), Tamil (தமிழ்) and the others.
+
+## Hinglish
+
+Indian callers rarely speak pure Hindi. A Hindi agent should talk the way they do: Hindi sentences with everyday English words such as appointment, booking, slot, cleaning, doctor and payment.
+
+- **Each word in its own script.** Hindi words in Devanagari, English words in English letters. A Hindi voice reads Devanagari as Hindi and English letters as English, so "appointment" stays "appointment". Written as "अपॉइंटमेंट", or Hindi written in Roman letters, the voice mispronounces it.
+- Opener: "नमस्ते, Smile Studio Dental से दिव्या बोल रही हूँ। बताइए, मैं आपकी क्या help कर सकती हूँ?"
+- Put it in `persona.toneOverride`: "Speak natural Hinglish: Hindi sentences with everyday English words. Write every Hindi word in Devanagari and keep English words, names, numbers and amounts in English. If the caller speaks only English, reply in simple Indian English."
+- On a Hindi managed SKU, `supported_languages` is fixed to `["hi-IN"]`. That's expected: its Hindi voice speaks the English words in an Indian accent.
 
 `features.speech_normalization` converts Roman Hindi to Devanagari for the TTS only. It's still a pilot, so leave it off unless the user asks for it.
 
