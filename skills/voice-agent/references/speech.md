@@ -7,9 +7,12 @@ A caller judges the agent in the first sentence. A wrong accent, a mispronounced
 | Callers | `language` | `supported_languages` |
 |---|---|---|
 | India, Hindi and English | `hi-IN` | `["hi-IN", "en-IN"]` |
+| India, English only | `en-IN` | `["en-IN"]` |
 | Bangalore, Kannada and English | `kn-IN` | `["kn-IN", "en-IN"]` |
 | Tamil Nadu | `ta-IN` | `["ta-IN", "en-IN"]` |
 | US | `en-US` | `["en-US"]`, plus `es-US` if they serve Spanish speakers |
+
+**Accent follows the callers, not the language.** Indian callers get Indian English: `en-IN` with an Indian voice (Sarvam, or Plivo Koyal's Indian voices), never `en-US` and never a US or UK voice, realtime ones included. The same holds elsewhere: a UK business gets `en-GB`, a Gulf business a Gulf Arabic voice.
 
 Run `preview_stack` with the pair. If it reports a blocker for a language, or resolves it to a voice that isn't native, drop that language and tell the user. Never ship an accented voice to save a language.
 

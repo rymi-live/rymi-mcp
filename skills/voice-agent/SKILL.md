@@ -13,7 +13,7 @@ Take one request ("a receptionist for my dental clinic in Bangalore") to an agen
 |---|---|
 | Publish check passes | `validate_agent_publish` returns no blockers |
 | Live evals pass | `run_evals` with `mode: "live"`; every scenario that fails twice is fixed, or accepted with a reason the user agrees with |
-| The voice is native for every language | A managed SKU that covers the languages, or a custom voice picked per [speech.md](references/speech.md) |
+| The voice is native for every language | The callers' own accent in every language, English included (Indian English for India). A SKU that fits, or a custom voice per [speech.md](references/speech.md) |
 | Compliance is set | Recording notice, country rules, calling hours ([compliance.md](references/compliance.md)) |
 | Post-call output is configured | Summary, extraction schema, rubric ([post-call.md](references/post-call.md)) |
 | A test call was reviewed | Transcript checked against the review list in [testing.md](references/testing.md) |
@@ -59,7 +59,9 @@ Before any tool call, write the design. Read [design.md](references/design.md) f
 **One agent per direction.** An agent that answers calls and one that makes reminder calls need different openers and goals. If the user wants both, build two agents.
 
 1. `enrich_company` with the website, if there is one. If it returns `enriched: false`, carry on with what the user told you.
-2. **Pick a managed SKU first.** `list_managed_skus` returns the SKUs this workspace can use, each with its locked stack, default voice, `supported_languages` and `price_per_min`. Take the one whose `supported_languages` cover every caller language. Rymi curated these stacks: native voices, tested fallbacks, one fixed price per minute. When two fit, pick the cheaper one unless the user asked for the best voice ("Flagship"), and tell the user the price in credits per minute.
+2. **Pick a managed SKU first.** `list_managed_skus` returns the SKUs this workspace can use, each with its locked stack, default voice, `supported_languages` and `price_per_min`. A SKU fits only when both are true:
+   - its `supported_languages` include every caller language as the exact locale, such as `en-IN` for Indian callers (not `en-US`), and
+   - its voice has the callers' own accent in every one of those languages. For India that means an Indian accent in English too. Realtime SKUs speak English in a US accent, so they don't fit Indian callers. Rymi curated these stacks: native voices, tested fallbacks, one fixed price per minute. When two fit, pick the cheaper one unless the user asked for the best voice ("Flagship"), and tell the user the price in credits per minute.
 3. **Build custom only when no SKU covers the languages.** Then run `preview_stack` with `language` + `supported_languages`: it returns the STT, LLM and TTS models for each language, plus blockers. Read `provider_config.routing.languages.<lang>` and the blockers, and ignore the rest of the long response. Use it instead of `list_llm_options`, which returns about 1 MB. Never guess a model id. Pick the voice per [speech.md](references/speech.md). `preview_stack` names Gemini's provider `google`: write `gemini` in `llm_provider` and `llm_fallback_provider`.
 4. `create_agent` with everything from step 2 of the design, and either:
    - **managed:** `agent_kind: "managed"` and `managed_sku_id`. Don't send `stt_*`, `llm_*`, `tts_*` or fallback fields: the SKU locks them, and sending them returns `MANAGED_STACK_LOCKED`. The SKU sets a native default voice. Change it only if the user wants another gender or style, and only to a voice from the same TTS provider in the same language (`list_voices` with `provider`).
@@ -138,6 +140,7 @@ End with one short block:
 | Asking questions one at a time | One message, then build. |
 | Goal written under `persona` | Use `playbook.closingCTA` and `playbook.fallbackCTA`. |
 | Hindi written in Roman letters in the opener or prompt | Write it in Devanagari. The agent copies its own script. |
+| English in a US or UK accent for Indian callers | Use `en-IN` and an Indian voice. A realtime SKU's English isn't Indian. |
 | Building custom when a managed SKU covers the languages | Start with `list_managed_skus`; custom is for languages no SKU covers. |
 | Switching an existing agent to managed with `update_agent` | It ignores the kind. Use `apply_managed_sku`, then `publish_agent`. |
 | Sending stack fields on a managed agent | The SKU locks them (`MANAGED_STACK_LOCKED`). Send `agent_kind` and `managed_sku_id` only. |
