@@ -139,6 +139,7 @@ End with one short block:
 |---|---|
 | Asking about models, voices or prompts | Decide them yourself. |
 | Asking questions one at a time | One message, then build. |
+| Questions that ask for what the call already knows (number, a returning caller's name or slot) | Write each question as "if known, confirm; else ask" ([design.md](references/design.md)). |
 | Empty qualification flow or objection handlers | Fill both: the questions in order, and 3 to 5 real pushbacks with answers. |
 | Goal written under `persona` | Use `playbook.closingCTA` and `playbook.fallbackCTA`. |
 | Hindi written in Roman letters in the opener or prompt | Write it in Devanagari. The agent copies its own script. |

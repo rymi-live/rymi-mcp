@@ -65,6 +65,18 @@ A clinic, in Hinglish:
 
 Common pushback by business: price or discount, "I'll think about it", "is this a robot?", "send it on WhatsApp", timing or distance, "I already have a doctor or provider". Write responses that answer briefly and lead back to the goal, using only facts from the brief.
 
+## Use what the agent already knows
+
+A phone call arrives with facts: the caller's number in the call context, and for a returning caller, caller memory (their name and what they asked for last time). An agent that asks again for something it already has sounds broken: "you should know this".
+
+Write every `qualificationFlow` question as a condition: if the agent knows it, confirm it in one line; otherwise ask.
+
+```json
+{ "question": "If caller memory has an earlier slot, say it and ask whether to keep or change it ('पिछली बार आपने 1 दिसंबर शाम 6 बजे बोला था, वही रखूँ?'). Otherwise ask: कौन सा दिन और time ठीक रहेगा?", "slotName": "preferred_slot" }
+```
+
+Add an objection handler for a returning caller who asks about an earlier request ("mera appointment book hai na?"): read back what memory has, say what happens next, and ask whether to keep or change it.
+
 ## Raw prompts
 
 Use `prompt_mode: "raw"` only when the user hands you a full prompt to use word for word. The validator then skips the flow and objection checks, so check the prompt yourself. It must have these sections, in this order:
