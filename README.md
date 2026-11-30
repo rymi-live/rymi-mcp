@@ -107,7 +107,7 @@ A phone number needs your own carrier (Plivo, Twilio, Telnyx or Vonage) connecte
 </tr>
 <tr>
 <td><b>Discovery</b></td>
-<td><code>list_llm_options</code> · <code>list_voices</code></td>
+<td><code>list_managed_skus</code> · <code>list_llm_options</code> · <code>list_voices</code></td>
 </tr>
 <tr>
 <td><b>Knowledge & history</b></td>
@@ -211,7 +211,7 @@ Cards follow the host's light or dark theme. See [Cards](https://docs.rymi.live/
 
 ## ⚙️ Configuring an agent
 
-`create_agent` and `update_agent` accept the full agent configuration surface. Always call `list_llm_options` first to get valid model and voice IDs.
+`create_agent` and `update_agent` accept the full agent configuration surface. Start with `list_managed_skus`: when a SKU covers the agent's languages, create it with `agent_kind: "managed"` and `managed_sku_id`, and the SKU locks the stack and price and sets a native default voice (you can change it to another voice from the same provider). For a custom agent, call `preview_stack` for the models and `list_voices` for the voice.
 
 <details>
 <summary><b>Configuration reference</b></summary>

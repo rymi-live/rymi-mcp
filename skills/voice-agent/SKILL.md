@@ -13,7 +13,7 @@ Take one request ("a receptionist for my dental clinic in Bangalore") to an agen
 |---|---|
 | Publish check passes | `validate_agent_publish` returns no blockers |
 | Live evals pass | `run_evals` with `mode: "live"`; every scenario that fails twice is fixed, or accepted with a reason the user agrees with |
-| The voice is native for every language | Voice picked per [speech.md](references/speech.md); no language left on a mismatched voice |
+| The voice is native for every language | A managed SKU that covers the languages, or a custom voice picked per [speech.md](references/speech.md) |
 | Compliance is set | Recording notice, country rules, calling hours ([compliance.md](references/compliance.md)) |
 | Post-call output is configured | Summary, extraction schema, rubric ([post-call.md](references/post-call.md)) |
 | A test call was reviewed | Transcript checked against the review list in [testing.md](references/testing.md) |
@@ -43,7 +43,7 @@ Ask everything you need in **one** message, and only what you can't infer:
 | How bookings happen (Google or Outlook calendar, or the clinic calls back) | The clinic calls back |
 | The user's mobile, for the test call | Ask at step 8 |
 
-Don't ask about models, voices, prompts or settings. Choosing those is your job.
+Don't ask about models, voices, prompts or settings. Choosing those is your job: a managed SKU when one fits, a custom stack when none does.
 
 ## 2. Design the conversation
 
@@ -59,12 +59,16 @@ Before any tool call, write the design. Read [design.md](references/design.md) f
 **One agent per direction.** An agent that answers calls and one that makes reminder calls need different openers and goals. If the user wants both, build two agents.
 
 1. `enrich_company` with the website, if there is one. If it returns `enriched: false`, carry on with what the user told you.
-2. `preview_stack` with `language` + `supported_languages`. It returns the STT, LLM and TTS models for each language, plus blockers. The response is long: read `provider_config.routing.languages.<lang>` for each language and the blockers, and ignore the rest. Use it instead of `list_llm_options`, which returns about 1 MB. Never guess a model id.
-3. Pick the voice per [speech.md](references/speech.md).
-4. `create_agent` with everything from step 2, the primary `stt_*`, `llm_*` and `tts_*` provider and model from `preview_stack`, and the voice. Rymi's routing adds the fallbacks. `preview_stack` names Gemini's provider `google`: write `gemini` in `llm_provider` and `llm_fallback_provider`. Write the fields yourself. `generate_agent_draft` returns too little to build on, and it suggests a voice that may not be native.
+2. **Pick a managed SKU first.** `list_managed_skus` returns the SKUs this workspace can use, each with its locked stack, default voice, `supported_languages` and `price_per_min`. Take the one whose `supported_languages` cover every caller language. Rymi curated these stacks: native voices, tested fallbacks, one fixed price per minute. When two fit, pick the cheaper one unless the user asked for the best voice ("Flagship"), and tell the user the price in credits per minute.
+3. **Build custom only when no SKU covers the languages.** Then run `preview_stack` with `language` + `supported_languages`: it returns the STT, LLM and TTS models for each language, plus blockers. Read `provider_config.routing.languages.<lang>` and the blockers, and ignore the rest of the long response. Use it instead of `list_llm_options`, which returns about 1 MB. Never guess a model id. Pick the voice per [speech.md](references/speech.md). `preview_stack` names Gemini's provider `google`: write `gemini` in `llm_provider` and `llm_fallback_provider`.
+4. `create_agent` with everything from step 2 of the design, and either:
+   - **managed:** `agent_kind: "managed"` and `managed_sku_id`. Don't send `stt_*`, `llm_*`, `tts_*` or fallback fields: the SKU locks them, and sending them returns `MANAGED_STACK_LOCKED`. The SKU sets a native default voice. Change it only if the user wants another gender or style, and only to a voice from the same TTS provider in the same language (`list_voices` with `provider`).
+   - **custom:** the primary `stt_*`, `llm_*` and `tts_*` provider and model from `preview_stack`, and the voice. Rymi's routing adds the fallbacks.
+
+   For both kinds:
    - Put the hours, the timezone and the address in `persona.companyDescription` ("Open Monday to Saturday, 10:00 to 20:00 IST (Asia/Kolkata). Closed Sunday."). The prompt's own clock says UTC, so the agent needs the timezone in words.
    - Set `advanced.pronunciations` for the business and staff names ([speech.md](references/speech.md)).
-   - Realtime LLMs carry their own voice, so leave `voice` empty for them.
+   - Write the fields yourself. `generate_agent_draft` returns too little to build on, and it suggests a voice that may not be native.
 5. Knowledge: `add_knowledge_source` with `kind: "url"` for the website's FAQ or pricing pages, or `kind: "text"` for anything the user pasted. A new source starts as `pending`. Check `list_knowledge_sources` and wait until it is ready before you run evals.
 6. Tools: `set_agent_tools` with `tools: ["end_call"]` and `enabled: true`. Add `handoff_to_human` only after setting `advanced.transferNumber` (E.164). Add `calendar` only if a calendar is connected in Studio; otherwise the agent takes the booking details and the business confirms.
 7. Post-call: set `post_call` per [post-call.md](references/post-call.md).
@@ -103,7 +107,7 @@ The user does these themselves:
 
 ## 7. Cost
 
-Before any call, `estimate_call_cost` with the agent's `stt_model`, `llm_model`, `tts_model` and `duration_seconds: 180`. It returns US dollars: multiply by 100 for credits (1 credit = $0.01), and tell the user the credits for a 3-minute call. Don't show a dollar balance.
+Before any call, work out the cost of a 3-minute call. A managed agent costs its SKU's `price_per_min` × 3. For a custom agent, call `estimate_call_cost` with the agent's `stt_model`, `llm_model`, `tts_model` and `duration_seconds: 180`. Both are in US dollars: multiply by 100 for credits (1 credit = $0.01), and tell the user the credits. Don't show a dollar balance.
 
 ## 8. Test call and review
 
@@ -132,6 +136,8 @@ End with one short block:
 | Asking questions one at a time | One message, then build. |
 | Goal written under `persona` | Use `playbook.closingCTA` and `playbook.fallbackCTA`. |
 | Hindi written in Roman letters in the opener or prompt | Write it in Devanagari. The agent copies its own script. |
+| Building custom when a managed SKU covers the languages | Start with `list_managed_skus`; custom is for languages no SKU covers. |
+| Sending stack fields on a managed agent | The SKU locks them (`MANAGED_STACK_LOCKED`). Send `agent_kind` and `managed_sku_id` only. |
 | Calling `list_llm_options` to find models | Use `preview_stack` for models and `list_voices` for voices. |
 | Voice from another TTS model version | The voice's `supported_model_ids` must include the agent's TTS model. |
 | Publishing before evals | Run live evals first. |

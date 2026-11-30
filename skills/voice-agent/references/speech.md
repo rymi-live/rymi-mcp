@@ -15,6 +15,8 @@ Run `preview_stack` with the pair. If it reports a blocker for a language, or re
 
 ## Picking the voice
 
+A managed agent already has a native voice from its SKU. This section is for custom agents, and for changing a managed agent's voice within its SKU's provider.
+
 1. `preview_stack` gives the TTS provider and model. Its voice says "Provider Default", so you choose one.
 2. `list_voices` with `model_id` set to that TTS model. Sarvam voice names carry the language code, so add `query: "_kn_"` for Kannada, `"_hi_"` for Hindi, `"_ta_"` for Tamil. Don't filter Indic voices by `gender`: many have none set, and the filter hides them.
 3. Keep only voices whose `supported_model_ids` include the TTS model. A voice from another model version fails on the call. This check doesn't prove the accent: every Sarvam voice passes it. The language code in the name does.
