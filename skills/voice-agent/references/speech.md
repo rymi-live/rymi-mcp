@@ -1,0 +1,50 @@
+# Voice, language and speech
+
+A caller judges the agent in the first sentence. A wrong accent, a mispronounced business name or "seven thousand three hundred" read for an OTP loses the call before the prompt matters.
+
+## Languages
+
+| Callers | `language` | `supported_languages` |
+|---|---|---|
+| India, Hindi and English | `hi-IN` | `["hi-IN", "en-IN"]` |
+| Bangalore, Kannada and English | `kn-IN` | `["kn-IN", "en-IN"]` |
+| Tamil Nadu | `ta-IN` | `["ta-IN", "en-IN"]` |
+| US | `en-US` | `["en-US"]`, plus `es-US` if they serve Spanish speakers |
+
+Run `preview_stack` with the pair. If it reports a blocker for a language, or resolves it to a voice that isn't native, drop that language and tell the user. Never ship an accented voice to save a language.
+
+## Picking the voice
+
+1. `preview_stack` gives the TTS provider and model. Its voice says "Provider Default", so you choose one.
+2. `list_voices` with `model_id` set to that TTS model. Sarvam voice names carry the language code, so add `query: "_kn_"` for Kannada, `"_hi_"` for Hindi, `"_ta_"` for Tamil. Don't filter Indic voices by `gender`: many have none set, and the filter hides them.
+3. Keep only voices whose `supported_model_ids` include the TTS model. A voice from another model version fails on the call. This check doesn't prove the accent: every Sarvam voice passes it. The language code in the name does.
+4. For Indian languages, use a native Indic TTS (Sarvam Bulbul, or Plivo Koyal where offered). Don't use a realtime model's bundled voice for them.
+5. For two languages, pick the voice for the primary language. For callers who mix (Hinglish), prefer a voice whose name lists both (`_enhi_`). Where the voice can't speak the other language, Rymi switches to that provider's native default voice for it, so no language plays in the wrong accent.
+6. Set the voice's `name` (for example `chaitra_kn_conversation` or `coral`) as `voice` on `create_agent`. Leave `voice` empty only for realtime LLMs.
+7. Check it with `get_agent`: the top-level `voice` is what plays. `provider_config` still shows "Provider Default" for the language, and that is expected.
+
+## Script: write Indic languages in their own script
+
+The LLM copies the script it has already used. An opener written in Roman Hindi ("Namaste, main Aarohi bol rahi hoon") makes later replies Roman too, and many Indic voices read Roman Hindi as English. In one production agent, a Roman opener gave Roman Hindi in 60% of replies. The Devanagari opener alone cut that to 7%, and adding a script rule took it to 1%.
+
+- Write `playbook.opener` in the native script: "नमस्ते, शर्मा डेंटल क्लिनिक से प्रिया बोल रही हूँ। मैं आपकी क्या मदद कर सकती हूँ?"
+- Put the rule in `persona.toneOverride`, after the speaking style: "Warm and brief. Write every Hindi word in Devanagari, never in Roman letters. Keep English words, names, numbers and email addresses as they are."
+- Use the same pattern for Kannada (ಕನ್ನಡ), Tamil (தமிழ்) and the others.
+
+`features.speech_normalization` converts Roman Hindi to Devanagari for the TTS only. It's still a pilot, so leave it off unless the user asks for it.
+
+## Pronunciations
+
+`advanced.pronunciations` is a list of `{ word, say_as }` (up to 100). Add one for:
+
+- the business name, when it isn't a plain dictionary word (`{ "word": "Rymi", "say_as": "रायमी" }` for a Hindi voice, `"RAI-mee"` for an English one)
+- staff names, drug names and local place names the voice gets wrong
+
+Sarvam, Plivo Koyal, Fish Audio and OpenAI voices say `say_as`. Deepgram uses `ipa` when it's given. Cartesia uses only `ipa`. ElevenLabs ignores the list, so respell the word in the prompt instead.
+
+## Numbers, codes and names
+
+- Tell the agent in the brief to read phone numbers, OTPs, order IDs and amounts digit by digit or in natural groups ("98123 45678"), never as one large number.
+- Spell an email address once, slowly, and ask the caller to confirm it.
+- Put business names, doctor names and product names into `advanced.stt_keywords` (comma-separated) so speech-to-text hears them.
+- Have the agent read back every phone number, date and time it captured before ending the call.

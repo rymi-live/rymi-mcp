@@ -69,7 +69,7 @@ Run the server on your own machine — it speaks **stdio** by default and talks 
 
 ## 🎙️ Build an agent from one prompt
 
-The `voice-agent` skill teaches your AI client the whole path: it asks you a few questions in one message, builds and publishes the agent with a native voice, gives you a browser link to talk to it, puts it on a phone number and places a test call to your phone. It asks before anything that costs money.
+The `voice-agent` skill teaches your AI client the whole path to an agent that is ready for real callers. It designs the call, picks a native voice and writes Indic languages in their own script, adds your knowledge, post-call fields and country rules, runs the publish check and live evals, gives you a browser link, puts the agent on a number and reviews a test call to your phone. It asks before anything that costs money or goes live.
 
 **Clients that support the MCP skills extension** (Claude Code 2.1.332 and later) get it as soon as they connect: the server serves it as `skill://voice-agent/SKILL.md`, and Claude Code shows it as `/rymi:voice-agent`.
 
