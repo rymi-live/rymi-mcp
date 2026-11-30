@@ -76,13 +76,13 @@ The `voice-agent` skill teaches your AI client the whole path to an agent that i
 **Older Claude Code** (installs the skill and connects the hosted server in one step):
 
 ```
-/plugin install rymi --marketplace rymi-live/rymi-mcp
+/plugin install rymi --marketplace rymi-live/voice-agent-skills
 ```
 
 **Other agents** (Cursor, Codex, Gemini CLI and others that read skills):
 
 ```bash
-npx skills add rymi-live/rymi-mcp
+npx skills add rymi-live/voice-agent-skills
 ```
 
 Then ask: *"Make a voice agent for Sharma Dental Clinic in Lucknow that answers in Hindi and English and books appointments. Call me on +919812345678 to test it."*

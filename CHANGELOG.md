@@ -9,7 +9,7 @@
 - `voice-agent` skill v2: designs the call (goal, fallback, safety lines, end-call rule), picks a native voice by language code, writes Indic languages in their own script, sets pronunciations, knowledge, post-call output and country rules, and gates on the publish check, live evals and a reviewed test call. Reference files: design, speech, testing, compliance, post-call.
 - Tool-binding tools now tell clients to run `publish_agent` after a change.
 - The server serves the `voice-agent` skill over the MCP skills extension (`io.modelcontextprotocol/skills`: `skills/list`, `skills/get`, and `skill://voice-agent/SKILL.md` through `resources/read`). Clients that support it, such as Claude Code 2.1.332 and later, load the skill on connect, with no install.
-- New `voice-agent` skill and Claude Code plugin. `/plugin install rymi --marketplace rymi-live/rymi-mcp` connects the hosted server and teaches the client to build, publish, number and test-call an agent from one request. Other agents: `npx skills add rymi-live/rymi-mcp`.
+- New `voice-agent` skill and Claude Code plugin. `/plugin install rymi --marketplace rymi-live/voice-agent-skills` connects the hosted server and teaches the client to build, publish, number and test-call an agent from one request. Other agents: `npx skills add rymi-live/voice-agent-skills`.
 
 ## 2.21.0
 
