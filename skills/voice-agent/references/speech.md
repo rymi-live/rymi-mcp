@@ -12,7 +12,7 @@ A caller judges the agent in the first sentence. A wrong accent, a mispronounced
 | Tamil Nadu | `ta-IN` | `["ta-IN", "en-IN"]` |
 | US | `en-US` | `["en-US"]`, plus `es-US` if they serve Spanish speakers |
 
-**Indian English.** For Indian callers who want English, set `language: "en-IN"` and an Indian English voice. On a Hindi managed SKU whose `supported_languages` include `en-IN`, keep the SKU and switch to one of its provider's Indian English voices. Some catalogs, such as Plivo Koyal's, don't label each voice's language, so play the previews and pick by ear with the user.
+**Indian English.** For Indian callers who want English, set `language: "en-IN"` and an Indian English voice. On a Hindi managed SKU whose `supported_languages` include `en-IN`, keep the SKU and switch to one of its provider's Indian English voices. Find them with `list_voices` (`provider`, `language: "en-IN"`), and let the user pick by ear from the previews.
 
 **Accent follows the callers, not the language.** Indian callers get Indian English: `en-IN` with an Indian voice (Sarvam, or Plivo Koyal's Indian voices), never `en-US` and never a US or UK voice, realtime ones included. The same holds elsewhere: a UK business gets `en-GB`, a Gulf business a Gulf Arabic voice.
 
@@ -23,8 +23,8 @@ Run `preview_stack` with the pair. If it reports a blocker for a language, or re
 A managed agent already has a native voice from its SKU. This section is for custom agents, and for changing a managed agent's voice within its SKU's provider.
 
 1. `preview_stack` gives the TTS provider and model. Its voice says "Provider Default", so you choose one.
-2. `list_voices` with `model_id` set to that TTS model. Sarvam voice names carry the language code, so add `query: "_kn_"` for Kannada, `"_hi_"` for Hindi, `"_ta_"` for Tamil. Don't filter Indic voices by `gender`: many have none set, and the filter hides them.
-3. Keep only voices whose `supported_model_ids` include the TTS model. A voice from another model version fails on the call. This check doesn't prove the accent: every Sarvam voice passes it. The language code in the name does.
+2. `list_voices` with `model_id` set to that TTS model and `language` set to the caller locale (`"hi-IN"`, `"en-IN"`, `"kn-IN"`). Each voice lists its `languages` and `accent`, so check that `accent` matches the callers (`indian` for India). Don't filter Indic voices by `gender`: some have none set, and the filter hides them.
+3. Keep only voices whose `supported_model_ids` include the TTS model. A voice from another model version fails on the call. That check doesn't prove the accent: `languages` and `accent` do.
 4. For Indian languages, use a native Indic TTS (Sarvam Bulbul, or Plivo Koyal where offered). Don't use a realtime model's bundled voice for them.
 5. For two languages, pick the voice for the primary language. For callers who mix (Hinglish), prefer a voice whose name lists both (`_enhi_`). Where the voice can't speak the other language, Rymi switches to that provider's native default voice for it, so no language plays in the wrong accent.
 6. Set the voice's `name` (for example `chaitra_kn_conversation` or `coral`) as `voice` on `create_agent`. Leave `voice` empty only for realtime LLMs.
