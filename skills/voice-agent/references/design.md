@@ -51,7 +51,7 @@ A clinic, in Hinglish:
 ```json
 "qualificationFlow": [
   { "question": "आपका नाम क्या है?", "listensFor": "the patient's name", "slotName": "patient_name" },
-  { "question": "आपका 10 digit mobile number बताइए?", "listensFor": "a 10-digit Indian mobile", "slotName": "phone" },
+  { "question": "क्या इसी number पर call करें? (read back the caller's number from the call context)", "listensFor": "yes, or a different 10-digit mobile", "slotName": "phone" },
   { "question": "किस treatment के लिए आना है: cleaning, filling, root canal या braces?", "listensFor": "the treatment", "slotName": "treatment" },
   { "question": "कौन सा दिन और time ठीक रहेगा?", "listensFor": "a day and time inside opening hours", "slotName": "preferred_slot" }
 ],
