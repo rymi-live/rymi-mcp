@@ -12,6 +12,8 @@ A caller judges the agent in the first sentence. A wrong accent, a mispronounced
 | Tamil Nadu | `ta-IN` | `["ta-IN", "en-IN"]` |
 | US | `en-US` | `["en-US"]`, plus `es-US` if they serve Spanish speakers |
 
+**Indian English.** For Indian callers who want English, set `language: "en-IN"` and an Indian English voice. On a Hindi managed SKU whose `supported_languages` include `en-IN`, keep the SKU and switch to one of its provider's Indian English voices. Some catalogs, such as Plivo Koyal's, don't label each voice's language, so play the previews and pick by ear with the user.
+
 **Accent follows the callers, not the language.** Indian callers get Indian English: `en-IN` with an Indian voice (Sarvam, or Plivo Koyal's Indian voices), never `en-US` and never a US or UK voice, realtime ones included. The same holds elsewhere: a UK business gets `en-GB`, a Gulf business a Gulf Arabic voice.
 
 Run `preview_stack` with the pair. If it reports a blocker for a language, or resolves it to a voice that isn't native, drop that language and tell the user. Never ship an accented voice to save a language.
@@ -26,7 +28,8 @@ A managed agent already has a native voice from its SKU. This section is for cus
 4. For Indian languages, use a native Indic TTS (Sarvam Bulbul, or Plivo Koyal where offered). Don't use a realtime model's bundled voice for them.
 5. For two languages, pick the voice for the primary language. For callers who mix (Hinglish), prefer a voice whose name lists both (`_enhi_`). Where the voice can't speak the other language, Rymi switches to that provider's native default voice for it, so no language plays in the wrong accent.
 6. Set the voice's `name` (for example `chaitra_kn_conversation` or `coral`) as `voice` on `create_agent`. Leave `voice` empty only for realtime LLMs.
-7. Check it with `get_agent`: the top-level `voice` is what plays. `provider_config` still shows "Provider Default" for the language, and that is expected.
+7. **Let the user hear it.** Accent can be right and the voice still grate: sharp, flat or too fast. `list_voices` gives every voice a `preview_url`. Send the user 2 or 3 voices that fit the language and accent, and use the one they pick. On a managed agent, choose only from the SKU's own provider (`list_voices` with `provider`).
+8. Check it with `get_agent`: the top-level `voice` is what plays. `provider_config` still shows "Provider Default" for the language, and that is expected.
 
 ## Script: write Indic languages in their own script
 
