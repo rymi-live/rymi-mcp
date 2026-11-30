@@ -58,7 +58,8 @@ Sarvam, Plivo Koyal, Fish Audio and OpenAI voices say `say_as`. Deepgram uses `i
 
 ## Numbers, codes and names
 
-- Tell the agent in the brief to read phone numbers, OTPs, order IDs and amounts digit by digit or in natural groups ("98123 45678"), never as one large number.
+- Tell the agent in the brief to read phone numbers, OTPs, order IDs and amounts digit by digit or in natural groups, never as one large number. An Indian mobile is 10 digits, read in two groups of five: "98123 45678".
+- Callers say "double" and "triple" ("double one double four"), and mix Hindi and English digits ("seven zero आठ"). Put this in the brief: "Understand double and triple, and digits in Hindi or English. If a phone number isn't exactly 10 digits, read back what you heard and ask only for the missing part."
 - Spell an email address once, slowly, and ask the caller to confirm it.
 - Put business names, doctor names and product names into `advanced.stt_keywords` (comma-separated) so speech-to-text hears them.
 - Have the agent read back every phone number, date and time it captured before ending the call.

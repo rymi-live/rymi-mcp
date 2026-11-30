@@ -31,6 +31,8 @@ Evals don't test the phone line, the voice's accent or hang-up timing. The test 
 
 ## 3. Test-call script
 
+A test call is outbound: Rymi rings the user. For an agent that answers calls, tell the user to play a caller who rang the business, or its opener ("how can I help?") sounds wrong on a call it placed.
+
 Give the user this list before the call, and ask them to try at least four:
 
 1. Interrupt the agent halfway through its opener.
