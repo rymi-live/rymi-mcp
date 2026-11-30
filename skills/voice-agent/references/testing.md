@@ -24,13 +24,15 @@
 | `frustrated-abandon` partial after the caller declined a callback | The scenario expects the agent to keep trying | If the agent apologised, offered a callback and then said a polite goodbye, accept it. If it hung up without offering anything, fix the end-call rule |
 
 4. Run the live evals again after fixes. Live runs vary: a scenario that fails once and passes the next run is noise, and a new failure in round two may be too. Treat a scenario as failing only when it fails twice in a row. Two fix rounds at most. If one still fails, report it to the user with the scenario and the reason, and don't publish without their yes.
-5. Eval scenarios are generic. They don't score your booking fields. The test call does.
+5. Eval scenarios are generic. They don't score your booking fields. The user's test does.
 
 **Accepted partials.** A scenario that fails because of a rule the user chose (an instant transfer, a short call) can pass the gate as accepted. List each one in the hand-over: the scenario, what the agent did, and the user's rule behind it.
 
-Evals don't test the phone line, the voice's accent or hang-up timing. The test call does.
+Evals don't test the phone line, the voice's accent or hang-up timing. The user's test does.
 
-## 3. Test-call script
+## 3. The user's test script
+
+You never place calls on your own to check the agent. The user tests it, by the share link or a call to their phone that they said yes to, and tells you whether it's right.
 
 A test call is outbound: Rymi rings the user. For an agent that answers calls, tell the user to play a caller who rang the business, or its opener ("how can I help?") sounds wrong on a call it placed.
 
@@ -63,7 +65,7 @@ Read `get_call_transcript` and `get_call_summary`, and ask the user how the voic
 | Ending | The farewell played in full, then the call ended. It didn't hang up while the caller was talking |
 | Post-call | Summary, extracted fields and score are present ([post-call.md](post-call.md)) |
 
-Fix every fail, `publish_agent`, and offer another test call. End with a one-line verdict: pass, needs fixes (list them), or fail.
+Put the user's verdict first: what they heard is the test. Fix every fail, `publish_agent`, and ask them to test again. End with a one-line verdict: pass, needs fixes (list them), or fail.
 
 ## 5. When something breaks
 

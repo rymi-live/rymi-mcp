@@ -5,7 +5,7 @@ description: Use when someone asks to build, set up, launch, fix or test a voice
 
 # Build a production Rymi voice agent
 
-Take one request ("a receptionist for my dental clinic in Bangalore") to an agent that is ready for real callers: designed, built with a native voice, checked, published, on a number, test-called and reviewed. Use the Rymi MCP tools for every step. The user answers one round of questions and says yes to the steps that cost money or go live.
+Take one request ("a receptionist for my dental clinic in Bangalore") to an agent that is ready for real callers: designed, built with a native voice, checked, tested by the user, then put into production on a phone number. Use the Rymi MCP tools for every step. The user answers one round of questions and says yes to the steps that cost money or go live.
 
 **Done means all of these are true.** Don't report the agent as ready until they are:
 
@@ -16,7 +16,8 @@ Take one request ("a receptionist for my dental clinic in Bangalore") to an agen
 | The voice is native for every language | The callers' own accent in every language, English included (Indian English for India). A SKU that fits, or a custom voice per [speech.md](references/speech.md) |
 | Compliance is set | Recording notice, country rules, calling hours ([compliance.md](references/compliance.md)) |
 | Post-call output is configured | Summary, extraction schema, rubric ([post-call.md](references/post-call.md)) |
-| A test call was reviewed | Transcript checked against the review list in [testing.md](references/testing.md) |
+| The user tested it and said it's right | Their verdict after a call or the share link, with the transcript checked against [testing.md](references/testing.md) |
+| It's in production | On a phone number, final version published, outbound and webhooks set up where they apply (step 6) |
 
 ## 0. Check the connection
 
@@ -41,7 +42,7 @@ Ask everything you need in **one** message, and only what you can't infer:
 | A person to transfer to | No transfer |
 | City or timezone, and opening hours | From the city: Bangalore → Asia/Kolkata. Hours unknown: the agent takes a message |
 | How bookings happen (Google or Outlook calendar, or the clinic calls back) | The clinic calls back |
-| The user's mobile, for the test call | Ask at step 8 |
+| The user's mobile, for their test call | Ask at step 5 |
 
 Don't ask about models, voices, prompts or settings. Choosing those is your job: a managed SKU when one fits, a custom stack when none does.
 
@@ -81,54 +82,55 @@ Before any tool call, write the design. Read [design.md](references/design.md) f
 
 **Updating an agent.** `update_agent` replaces each nested object you send (`persona`, `playbook`, `advanced`, `features`, `post_call`). Start from `get_agent`, change the fields you need, and send the whole object back.
 
-## 4. Check, fix, publish
+## 4. Check and fix
 
 Follow [testing.md](references/testing.md):
 
 1. `validate_agent_publish`. Fix every blocker with `update_agent`, and read the warnings.
 2. `run_evals` with `mode: "live"`, then read the failures with `get_eval_run`. Fix the causes and run it again. A scenario counts as failing only if it fails twice in a row, because live evals vary between runs. Two fix rounds at most. If it still fails, tell the user what fails and why. Details, and when to use the synthetic mode, are in [testing.md](references/testing.md).
-3. Ask before publishing: "This makes the agent live for anyone who calls it. Publish?" Then `publish_agent`.
 
-**Calls run the published version.** Phone and share-link calls use the last published version. After any later change, including `update_agent`, `set_agent_tools` and new knowledge, call `publish_agent` again, or callers keep getting the old agent.
+**Calls run the published version.** Phone and share-link calls use the last published version. After any change, including `update_agent`, `set_agent_tools` and new knowledge, call `publish_agent` again, or callers keep getting the old agent.
 
-## 5. Let them hear it now
+## 5. The user tests it and says whether it's right
 
-`set_share_link` with `enabled: true`, then give the user the URL. They can talk to the agent in a browser straight away, with no number needed. Do this before the number step, so they aren't left waiting.
+Only the user can judge the agent: you can read a transcript, but you can't hear the voice or feel the pauses. So when steps 1 to 4 are done, hand it to them and ask for a verdict.
 
-## 6. Put it on a phone number
+**Never place a call on your own** to check something: no probe calls, no repeat calls to see whether a fix worked. You can't tell what the caller heard, and every call costs credits. Every call goes to the user, with their yes, and their verdict is what counts.
 
-Call `telephony_status`, then follow the matching row:
+1. `publish_agent` so the test reaches the latest version. Until step 6 attaches a number, the only ways to reach the agent are the user's test call and the share link.
+2. `set_share_link` with `enabled: true` and give the user the URL, so they can talk to it in a browser straight away.
+3. Work out the cost of a 3-minute call: a managed agent costs its SKU's `price_per_min` × 3; for a custom agent, `estimate_call_cost` with the agent's `stt_model`, `llm_model`, `tts_model` and `duration_seconds: 180`. Both are in US dollars: multiply by 100 for credits (1 credit = $0.01). Don't show a dollar balance.
+4. Offer a call to their phone: "I can call you on <number> so you can try it, about <n> credits. Shall I?" Give them the test script from [testing.md](references/testing.md) (interrupt, ask a price, switch language, ask for a person, go silent). If they say yes:
+   - No number on the agent yet: use `test: true` (the shared test line). The destination must be confirmed first: `start_test_number_confirmation` returns a WhatsApp link and message, the user sends it from that phone, and you poll `get_test_number_confirmation` until `confirmed: true`. Never ask for or type a verification code.
+   - `create_call` with `agent_id` and `participants: [{ transport: "pstn", identity: "<number>" }]`, plus `test: true` on the shared line.
+5. After the call, ask: "How was it? Is everything right, or what should change?" Read `get_call_transcript` and `get_call_summary`, and check them against the review list in [testing.md](references/testing.md), alongside what they tell you.
+6. Fix what they or the review found, `publish_agent`, and ask them to try again. Repeat until they say it's right. Don't move on to production before they do.
 
-| State | Do |
-|---|---|
-| Their own carrier is connected (Plivo, Twilio, Telnyx, Vonage) | `list_telephony_numbers` → `register_number` with `agent_id`. Use `attach_number` instead if the number is already on the account (`list_numbers`). |
-| Carrier connected, but `list_telephony_numbers` and `list_numbers` are both empty | No number exists yet. Tell the user to buy one at their carrier (for Plivo, Studio → **Numbers** can search and buy), then come back to the first row. Don't promise a number that doesn't exist. |
-| No carrier connected | Check `get_phone_line`. If `available` is true for the country, use `request_phone_line` with `country`: it returns a Studio link where the user accepts the terms and, in India, uploads GST and registration documents. Then `activate_phone_line` buys the number and attaches it. |
-| Rymi numbers not available, or `request_phone_line` is refused | Send the user to Studio → **Numbers** → **Connect provider** to connect Plivo, Twilio, Telnyx or Vonage, then come back to the first row. |
+## 6. Take it to production
 
-The user does these themselves:
-- Carrier credentials go into Studio, never into chat.
-- `accept_phone_line_terms` and `activate_phone_line` accept legal terms and charge credits. Explain what each does, and call it only after the user's explicit yes in this conversation.
+Once the user says the agent is right, finish everything a live agent needs. Ask before each step that costs money, accepts terms or goes live.
 
-## 7. Cost
+1. **Phone number.** Call `telephony_status`, then follow the matching row:
 
-Before any call, work out the cost of a 3-minute call. A managed agent costs its SKU's `price_per_min` × 3. For a custom agent, call `estimate_call_cost` with the agent's `stt_model`, `llm_model`, `tts_model` and `duration_seconds: 180`. Both are in US dollars: multiply by 100 for credits (1 credit = $0.01), and tell the user the credits. Don't show a dollar balance.
+   | State | Do |
+   |---|---|
+   | Their own carrier is connected (Plivo, Twilio, Telnyx, Vonage) | `list_telephony_numbers` → `register_number` with `agent_id`. Use `attach_number` instead if the number is already on the account (`list_numbers`). |
+   | Carrier connected, but `list_telephony_numbers` and `list_numbers` are both empty | No number exists yet. Tell the user to buy one at their carrier (for Plivo, Studio → **Numbers** can search and buy), then come back to the first row. Don't promise a number that doesn't exist. |
+   | No carrier connected | Check `get_phone_line`. If `available` is true for the country, use `request_phone_line` with `country`: it returns a Studio link where the user accepts the terms and, in India, uploads GST and registration documents. Then `activate_phone_line` buys the number and attaches it. |
+   | Rymi numbers not available, or `request_phone_line` is refused | Send the user to Studio → **Numbers** → **Connect provider** to connect Plivo, Twilio, Telnyx or Vonage, then come back to the first row. |
 
-## 8. Test call and review
+   The user does these themselves: carrier credentials go into Studio, never into chat. `accept_phone_line_terms` and `activate_phone_line` accept legal terms and charge credits: explain what each does, and call it only after the user's explicit yes in this conversation.
+2. **Outbound.** If the agent makes calls, set it up per [compliance.md](references/compliance.md): consent, the do-not-call list, calling hours, and a campaign for lists.
+3. **Results to their system.** If they have a CRM, sheet or webhook endpoint, `create_webhook` per [post-call.md](references/post-call.md).
+4. **Share link.** Keep it on with a sensible limit if they want a public demo; otherwise `set_share_link` with `enabled: false`.
+5. **Publish.** `publish_agent` so the live version has every final change.
+6. **First real call.** Tell the user to ring the agent's number from their own phone, as a real caller would, and to tell you how it went. Review that call the same way.
 
-1. Get the user's mobile in E.164 (`+919812345678`).
-2. No number on the agent yet? Use `test: true` (the shared test line). That destination must be confirmed first: `start_test_number_confirmation` returns a WhatsApp link and message, the user sends it from that phone, and you poll `get_test_number_confirmation` until `confirmed: true`. Never ask for or type a verification code.
-3. Give the user the test script from [testing.md](references/testing.md) (interrupt, ask a price, switch language, ask for a person, go silent).
-4. Ask: "This places a real call to <number>, about <n> credits. Go ahead?" Wait for a yes.
-5. `create_call` with `agent_id` and `participants: [{ transport: "pstn", identity: "<number>" }]`, plus `test: true` on the shared line.
-6. `wait_for_call` until `done: true`, then `get_call_transcript` and `get_call_summary`. Review against the list in [testing.md](references/testing.md). Ask the user how the voice sounded: the transcript can't tell you about accent.
-7. Fix what failed, `publish_agent`, and offer one more call.
-
-## 9. Hand over
+## 7. Hand over
 
 End with one short block:
 - the agent's name and its Studio link, `https://studio.rymi.live/studio/<agent id>`
-- the browser link and the phone number, or the one step left to get one
+- the phone number callers dial, or the one step left to get one
 - each gate from the table at the top: passed, or what is left
 - the cost per 3-minute call in credits
 - anything you skipped or couldn't do, and why
@@ -159,3 +161,5 @@ End with one short block:
 | `handoff_to_human` without `advanced.transferNumber` | Set the number first, or leave the tool off. |
 | Promising a phone number that doesn't exist yet | Say what's missing and send them to the step that fixes it. |
 | Calling or publishing without a yes, or reading a code from chat | Always ask first. Codes are typed on Rymi's page only. |
+| Placing calls yourself to check a fix | Never. Ask the user to test, and wait for their verdict. |
+| Going to production before the user says it's right | Fix, republish and ask them to test again first. |
