@@ -95,7 +95,7 @@ A phone number needs your own carrier (Plivo, Twilio, Telnyx or Vonage) connecte
 <tr><th>Group</th><th>Tools</th></tr>
 <tr>
 <td><b>Agents</b></td>
-<td><code>list_agents</code> · <code>get_agent</code> · <code>create_agent</code> · <code>update_agent</code> · <code>delete_agent</code> · <code>clone_agent</code> · <code>apply_agent_changes</code> · <code>generate_agent_draft</code> · <code>enrich_company</code> · <code>validate_agent_publish</code> · <code>preview_stack</code> · <code>publish_agent</code> · <code>get_pending_publish</code></td>
+<td><code>list_agents</code> · <code>get_agent</code> · <code>create_agent</code> · <code>update_agent</code> · <code>apply_managed_sku</code> · <code>delete_agent</code> · <code>clone_agent</code> · <code>apply_agent_changes</code> · <code>generate_agent_draft</code> · <code>enrich_company</code> · <code>validate_agent_publish</code> · <code>preview_stack</code> · <code>publish_agent</code> · <code>get_pending_publish</code></td>
 </tr>
 <tr>
 <td><b>Agent tools & secrets</b></td>
@@ -211,7 +211,7 @@ Cards follow the host's light or dark theme. See [Cards](https://docs.rymi.live/
 
 ## ⚙️ Configuring an agent
 
-`create_agent` and `update_agent` accept the full agent configuration surface. Start with `list_managed_skus`: when a SKU covers the agent's languages, create it with `agent_kind: "managed"` and `managed_sku_id`, and the SKU locks the stack and price and sets a native default voice (you can change it to another voice from the same provider). For a custom agent, call `preview_stack` for the models and `list_voices` for the voice.
+`create_agent` and `update_agent` accept the full agent configuration surface. Start with `list_managed_skus`: when a SKU covers the agent's languages, create it with `agent_kind: "managed"` and `managed_sku_id` (or move an existing agent with `apply_managed_sku`), and the SKU locks the stack and price and sets a native default voice (you can change it to another voice from the same provider). For a custom agent, call `preview_stack` for the models and `list_voices` for the voice.
 
 <details>
 <summary><b>Configuration reference</b></summary>

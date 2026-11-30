@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- New `list_managed_skus` tool, and `agent_kind` + `managed_sku_id` on `create_agent` and `update_agent`, so clients can build managed agents. The `voice-agent` skill now starts from a managed SKU and builds custom only when none covers the languages.
+- New `list_managed_skus` and `apply_managed_sku` tools, and `agent_kind` + `managed_sku_id` on `create_agent`, so clients can build managed agents. The `voice-agent` skill now starts from a managed SKU and builds custom only when none covers the languages.
 
 - `voice-agent` skill v2: designs the call (goal, fallback, safety lines, end-call rule), picks a native voice by language code, writes Indic languages in their own script, sets pronunciations, knowledge, post-call output and country rules, and gates on the publish check, live evals and a reviewed test call. Reference files: design, speech, testing, compliance, post-call.
 - Tool-binding tools now tell clients to run `publish_agent` after a change.

@@ -74,6 +74,8 @@ Before any tool call, write the design. Read [design.md](references/design.md) f
 7. Post-call: set `post_call` per [post-call.md](references/post-call.md).
 8. Compliance: per [compliance.md](references/compliance.md).
 
+**Moving an existing agent onto a SKU.** Use `apply_managed_sku` with `agent_id`, `managed_sku_id` and `language`. It keeps the prompt, persona, playbook and tools. `update_agent` can't change the agent kind: it ignores `agent_kind` and `managed_sku_id`.
+
 **Updating an agent.** `update_agent` replaces each nested object you send (`persona`, `playbook`, `advanced`, `features`, `post_call`). Start from `get_agent`, change the fields you need, and send the whole object back.
 
 ## 4. Check, fix, publish
@@ -137,6 +139,7 @@ End with one short block:
 | Goal written under `persona` | Use `playbook.closingCTA` and `playbook.fallbackCTA`. |
 | Hindi written in Roman letters in the opener or prompt | Write it in Devanagari. The agent copies its own script. |
 | Building custom when a managed SKU covers the languages | Start with `list_managed_skus`; custom is for languages no SKU covers. |
+| Switching an existing agent to managed with `update_agent` | It ignores the kind. Use `apply_managed_sku`, then `publish_agent`. |
 | Sending stack fields on a managed agent | The SKU locks them (`MANAGED_STACK_LOCKED`). Send `agent_kind` and `managed_sku_id` only. |
 | Calling `list_llm_options` to find models | Use `preview_stack` for models and `list_voices` for voices. |
 | Voice from another TTS model version | The voice's `supported_model_ids` must include the agent's TTS model. |
