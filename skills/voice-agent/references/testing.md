@@ -8,6 +8,7 @@
 
 1. `run_evals` with `agent_id` and `mode: "live"`. This talks to the agent the way a real call does: its own LLM, settings, prompt and tools. It's the gate.
 2. `mode: "synthetic"` with `judge: true` is an offline scorer. If its transcripts show empty agent replies, or the judge says "judge call failed", the result means nothing: say so in the hand-over and rely on the live run.
+   A live run takes about a minute and keeps running on the server even if the `run_evals` call times out. Then poll `list_eval_runs` until the newest run is `completed`.
 3. `get_eval_run` for the per-scenario scores. For each failed scenario, name the cause before you change anything:
 
 | Failure | Usual cause | Fix |

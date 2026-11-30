@@ -27,9 +27,9 @@ Write these fields before `create_agent`, and pass them on `create_agent` or `up
 | Field | Default | Change it when |
 |---|---|---|
 | `playbook.opener` | Generated | Always set it. One short line that names the business and asks how it can help, in the caller's script. With two languages, write it in the primary language and end with a short line in the second, such as "…ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? You can also speak in English." |
-| `playbook.qualificationFlow` | None | The agent must ask things in order. Steps are `{ question, listensFor, slotName }` |
+| `playbook.qualificationFlow` | **Required** | One step per detail the call needs, in the order the agent asks: `{ question, listensFor, slotName }`. Write each `question` the way the agent says it, in the caller's language and script. Each `slotName` matches a `requiredSlots` name |
 | `playbook.requiredSlots` | None | Details the call can't end without: `{ name, description, required: true }` |
-| `playbook.objectionHandlers` | None | Common pushback, such as price or "I'll think about it": `{ trigger, response }` |
+| `playbook.objectionHandlers` | **Required** | 3 to 5 pushbacks this business really hears, each `{ trigger, response }`, with the response in the caller's language. Start from the list below |
 | `playbook.escalationRule` | None | When to hand over: "Transfer when the caller asks for a doctor or a person, or is in pain" |
 | `playbook.endCallMessage` | Generated | A fixed sign-off is needed |
 | `advanced.offLimitsTopics` | None | A **string**, items joined with semicolons: topics to refuse, such as diagnosis, competitor pricing or legal advice. A list is rejected |
@@ -41,6 +41,43 @@ Write these fields before `create_agent`, and pass them on `create_agent` or `up
 | `advanced.transferNumber` | None | Set it, in E.164, before switching on `handoff_to_human` |
 
 Leave the turn-taking fields (`stopSpeakingThreshold`, `turnEndpointer`, `waitAfter*`, `stt_eot_*`) at their defaults. Change one only to fix a problem you saw on a test call.
+
+## Qualification flow and objection handlers
+
+In builder mode (the default), always fill both. `validate_agent_publish` warns when either is empty, and the agent then improvises the order of its questions and its answers to pushback.
+
+A clinic, in Hinglish:
+
+```json
+"qualificationFlow": [
+  { "question": "आपका नाम क्या है?", "listensFor": "the patient's name", "slotName": "patient_name" },
+  { "question": "आपका 10 digit mobile number बताइए?", "listensFor": "a 10-digit Indian mobile", "slotName": "phone" },
+  { "question": "किस treatment के लिए आना है: cleaning, filling, root canal या braces?", "listensFor": "the treatment", "slotName": "treatment" },
+  { "question": "कौन सा दिन और time ठीक रहेगा?", "listensFor": "a day and time inside opening hours", "slotName": "preferred_slot" }
+],
+"objectionHandlers": [
+  { "trigger": "price is too high, or asks for a discount", "response": "Price doctor check-up के बाद confirm करते हैं। Root canal ₹6000 से शुरू होता है। मैं appointment request ले लूँ?" },
+  { "trigger": "I'll think about it, or call later", "response": "बिल्कुल। मैं आपका number ले लूँ, clinic आपको आपके time पर call कर लेगा?" },
+  { "trigger": "asks if this is a robot or AI", "response": "जी, मैं clinic की AI assistant हूँ। आपकी details doctor की team तक पहुँचा दूँगी।" },
+  { "trigger": "asks for details on WhatsApp or SMS", "response": "Clinic आपको confirm करते समय details भेज देगा। पहले मैं आपका number note कर लूँ?" }
+]
+```
+
+Common pushback by business: price or discount, "I'll think about it", "is this a robot?", "send it on WhatsApp", timing or distance, "I already have a doctor or provider". Write responses that answer briefly and lead back to the goal, using only facts from the brief.
+
+## Raw prompts
+
+Use `prompt_mode: "raw"` only when the user hands you a full prompt to use word for word. The validator then skips the flow and objection checks, so check the prompt yourself. It must have these sections, in this order:
+
+1. **Role:** who the agent is and for which business, with the timezone and hours.
+2. **Opener:** the exact first line, in the caller's script.
+3. **Questions:** the details to collect, in order, each with the exact question.
+4. **Objections:** each pushback with a sample answer, as `When the caller says …, say …`.
+5. **Close:** read-back, the promise made, and the fallback when the goal can't happen.
+6. **Ending the call:** the end-call rule below.
+7. **Never:** off-limits topics, prohibited claims, and the emergency line.
+
+If the user's prompt lacks a section, add it and tell them what you added.
 
 ## Ending the call
 

@@ -11,7 +11,7 @@ Take one request ("a receptionist for my dental clinic in Bangalore") to an agen
 
 | Gate | Proof |
 |---|---|
-| Publish check passes | `validate_agent_publish` returns no blockers |
+| Publish check passes | `validate_agent_publish` returns no blockers. In builder mode, no warning about an empty qualification flow or objection handlers either |
 | Live evals pass | `run_evals` with `mode: "live"`; every scenario that fails twice is fixed, or accepted with a reason the user agrees with |
 | The voice is native for every language | The callers' own accent in every language, English included (Indian English for India). A SKU that fits, or a custom voice per [speech.md](references/speech.md) |
 | Compliance is set | Recording notice, country rules, calling hours ([compliance.md](references/compliance.md)) |
@@ -51,6 +51,7 @@ Before any tool call, write the design. Read [design.md](references/design.md) f
 
 - `playbook.closingCTA` is the goal, and `playbook.fallbackCTA` is the fallback when the goal can't happen. These are the only goal fields: anything under `persona` is ignored.
 - `persona.successCriteria`: 2 to 4 checkable lines. They become the eval and rubric targets.
+- `playbook.qualificationFlow` and `playbook.objectionHandlers`: both required, with the questions and answers in the caller's language ([design.md](references/design.md)). For a raw prompt, the same content goes in as sections.
 - `playbook.opener`: one short line that names the business and asks how it can help. Write it in the caller's script: Hindi in Devanagari, Kannada in Kannada script ([speech.md](references/speech.md)).
 - `playbook.escalationRule`, `advanced.offLimitsTopics`, `advanced.prohibitedClaims`. For clinics, legal or money, also add what the agent must never advise on, and the emergency line.
 
@@ -138,6 +139,7 @@ End with one short block:
 |---|---|
 | Asking about models, voices or prompts | Decide them yourself. |
 | Asking questions one at a time | One message, then build. |
+| Empty qualification flow or objection handlers | Fill both: the questions in order, and 3 to 5 real pushbacks with answers. |
 | Goal written under `persona` | Use `playbook.closingCTA` and `playbook.fallbackCTA`. |
 | Hindi written in Roman letters in the opener or prompt | Write it in Devanagari. The agent copies its own script. |
 | English words written in Devanagari, or pure formal Hindi | Speak Hinglish: Hindi words in Devanagari, English words in English ([speech.md](references/speech.md)). |
