@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.22.0
+
 - `list_voices` returns each voice's `languages`, `accent` and `description`, and takes a `language` filter (`"hi-IN"`, or a base language such as `"hi"`).
 
 - New `list_managed_skus` and `apply_managed_sku` tools, and `agent_kind` + `managed_sku_id` on `create_agent`, so clients can build managed agents. The `voice-agent` skill now starts from a managed SKU and builds custom only when none covers the languages.
