@@ -10,6 +10,7 @@ Point Claude Desktop, Claude Code, Cursor, or a Rymi voice agent at this server 
 [![npm downloads](https://img.shields.io/npm/dm/@rymi/mcp?color=8b5cf6&logo=npm)](https://www.npmjs.com/package/@rymi/mcp)
 [![MCP](https://img.shields.io/badge/Model_Context_Protocol-compatible-8b5cf6)](https://modelcontextprotocol.io)
 [![license](https://img.shields.io/badge/license-MIT-22d3ee)](./LICENSE)
+[![Rymi MCP server](https://glama.ai/mcp/servers/rymi-live/rymi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/rymi-live/rymi-mcp)
 
 [**Documentation**](https://docs.rymi.live/api/mcp) · [**Dashboard**](https://rymi.live) · [**Node SDK**](https://www.npmjs.com/package/@rymi/node) · [**Python SDK**](https://pypi.org/project/rymi/)
 
