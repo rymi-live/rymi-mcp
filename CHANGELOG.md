@@ -6,7 +6,7 @@
 - `accept_campaign_suggestion` and `update_workspace` carry `destructiveHint: true`.
 - `list_managed_skus` returns `id`, `label`, `best_for`, `description`, `features`, `supported_languages`, `price_per_min`, `featured`, `replacement_sku_id` and `deprecation_date`. The STT, LLM and TTS models, fallbacks and default voice id are no longer listed; the SKU still applies them.
 - `get_agent` and `list_agents` leave out a managed agent's STT, LLM and TTS provider and model.
-- `list_voices` takes `managed_sku_id` and returns only the voices that SKU can use (from `GET /v1/managed-skus/:id/voices`), without provider or model ids.
+- `list_voices` takes `managed_sku_id` and returns only the voices that SKU can use (from `GET /v1/managed-skus/:id/voices`), without provider or model ids. The voice picker keeps the SKU and language when paging or searching, and the agent card finds a managed agent's voice in its SKU's list.
 - Agent card: a managed agent shows its plan (such as Hindi · Standard) in place of the Hears/Thinks/Speaks tiles, which named models the SKU fixes.
 - `get_agent` on a managed agent returns `managed_sku` (`id`, `label`, `best_for`, `price_per_min`, `supported_languages`) and leaves out `provider_config`, `compiled_prompt`, the fallback models and the `derived_*` fields.
 - `create_agent` describes what publish checks: `persona.successCriteria`, an opener in the caller's script, `playbook.qualificationFlow`, `playbook.requiredSlots`, `playbook.objectionHandlers`, and `features.transcription_enabled` for the post-call summary.
