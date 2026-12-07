@@ -96,7 +96,7 @@ A phone number needs your own carrier (Plivo, Twilio, Telnyx or Vonage) connecte
 <tr><th>Group</th><th>Tools</th></tr>
 <tr>
 <td><b>Agents</b></td>
-<td><code>list_agents</code> · <code>get_agent</code> · <code>create_agent</code> · <code>update_agent</code> · <code>apply_managed_sku</code> · <code>delete_agent</code> · <code>clone_agent</code> · <code>apply_agent_changes</code> · <code>generate_agent_draft</code> · <code>enrich_company</code> · <code>validate_agent_publish</code> · <code>preview_stack</code> · <code>publish_agent</code> · <code>get_pending_publish</code></td>
+<td><code>list_agents</code> · <code>get_agent</code> · <code>create_agent</code> · <code>update_agent</code> · <code>apply_managed_sku</code> · <code>delete_agent</code> · <code>clone_agent</code> · <code>preview_agent_changes</code> · <code>generate_agent_draft</code> · <code>enrich_company</code> · <code>validate_agent_publish</code> · <code>preview_stack</code> · <code>publish_agent</code> · <code>get_pending_publish</code></td>
 </tr>
 <tr>
 <td><b>Agent tools & secrets</b></td>
@@ -124,7 +124,7 @@ A phone number needs your own carrier (Plivo, Twilio, Telnyx or Vonage) connecte
 </tr>
 <tr>
 <td><b>Call control</b></td>
-<td><code>create_call</code> · <code>batch_call</code> · <code>end_call</code> · <code>add_call_participant</code> · <code>start_test_number_confirmation</code> · <code>get_test_number_confirmation</code> · <code>request_test_number_code</code> · <code>submit_test_number_code</code></td>
+<td><code>create_call</code> · <code>batch_call</code> · <code>end_call</code> · <code>add_call_participant</code> · <code>start_test_number_confirmation</code> · <code>get_test_number_confirmation</code> · <code>request_test_number_code</code> · <code>get_test_number_code_page</code></td>
 </tr>
 <tr>
 <td><b>Task calls</b></td>

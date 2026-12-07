@@ -4,7 +4,6 @@
     "add_dnc",
     "add_dnc_batch",
     "add_knowledge_source",
-    "apply_agent_changes",
     "attach_number",
     "batch_call",
     "check_dnc",
@@ -42,6 +41,7 @@
     "list_telephony_numbers",
     "list_voices",
     "list_webhooks",
+    "preview_agent_changes",
     "preview_stack",
     "publish_agent",
     "register_number",
@@ -59,7 +59,6 @@
     "validate_agent_publish"
   ],
   "readonly": [
-    "apply_agent_changes",
     "check_dnc",
     "enrich_company",
     "estimate_call_cost",
@@ -87,6 +86,7 @@
     "list_telephony_numbers",
     "list_voices",
     "list_webhooks",
+    "preview_agent_changes",
     "preview_stack",
     "telephony_status",
     "validate_agent_publish"
