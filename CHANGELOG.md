@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `create_agent`: a `voice` sent with a managed SKU is kept when that SKU can speak it in the agent's language; otherwise the default applies.
+
 ## 2.24.1
 
 - `create_agent` and `update_agent` document the `features` keys, including `require_consent` (the spoken recording notice).
