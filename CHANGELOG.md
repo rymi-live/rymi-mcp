@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.23.1
+
 - `list_voices` returns as `id` the value to set as an agent's `voice`, and drops `name`. With `managed_sku_id`, `preview_url` is a Rymi URL that does not name the vendor.
 ## 2.23.0
 
