@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `create_agent` and `update_agent` document the `features` keys, including `require_consent` (the spoken recording notice).
+
 ## 2.24.0
 
 - `get_plan` returns only `current_plan`, `remaining_minutes` and `summary`; `plans`, `recommendation` and `studio_url` are gone. `get_plan_studio_link` is removed. The usage card no longer shows plans or a Change plan link.
