@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.24.1
+
 - `create_agent` and `update_agent` document the `features` keys, including `require_consent` (the spoken recording notice).
 
 ## 2.24.0
