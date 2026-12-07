@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `get_plan` returns only `current_plan`, `remaining_minutes` and `summary`; `plans`, `recommendation` and `studio_url` are gone. `get_plan_studio_link` is removed. The usage card no longer shows plans or a Change plan link.
 ## 2.23.1
 
 - `list_voices` returns as `id` the value to set as an agent's `voice`, and drops `name`. With `managed_sku_id`, `preview_url` is a Rymi URL that does not name the vendor.

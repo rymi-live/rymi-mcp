@@ -160,7 +160,7 @@ A phone number needs your own carrier (Plivo, Twilio, Telnyx or Vonage) connecte
 </tr>
 <tr>
 <td><b>Billing & cost</b></td>
-<td><code>estimate_call_cost</code> · <code>set_auto_recharge</code> · <code>set_spend_alerts</code> · <code>get_plan</code> · <code>get_plan_studio_link</code></td>
+<td><code>estimate_call_cost</code> · <code>set_auto_recharge</code> · <code>set_spend_alerts</code> · <code>get_plan</code></td>
 </tr>
 <tr>
 <td><b>Accounts</b></td>
@@ -206,7 +206,7 @@ In hosts that render [MCP Apps](https://github.com/modelcontextprotocol/ext-apps
 | Calls list: status, sentiment, live calls, inline summaries | `list_calls`, `list_calls_for_agent`, `list_active_calls` |
 | Campaign report: goal funnel, cost in credits, best hour, outcomes | `get_campaign`, `get_campaign_report` |
 | Campaign suggestions: each change against the current value, Accept | `list_campaign_suggestions`, `accept_campaign_suggestion` |
-| Usage and plan: minutes left, quota bars, plans | `get_usage_summary`, `get_plan` |
+| Usage and plan: minutes left, quota bars, current plan | `get_usage_summary`, `get_plan` |
 
 Cards follow the host's light or dark theme. See [Cards](https://docs.rymi.live/api/mcp#cards) for what each shows.
 
