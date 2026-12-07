@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.23.0
+
 - Renamed `apply_agent_changes` → `preview_agent_changes` and `submit_test_number_code` → `get_test_number_code_page`. The old names are removed.
 - `accept_campaign_suggestion` and `update_workspace` carry `destructiveHint: true`.
 - `list_managed_skus` returns `id`, `label`, `best_for`, `description`, `features`, `supported_languages`, `price_per_min`, `featured`, `replacement_sku_id` and `deprecation_date`. The STT, LLM and TTS models, fallbacks and default voice id are no longer listed; the SKU still applies them.
