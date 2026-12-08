@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `list_managed_skus` returns each SKU's `tier`.
 - `create_agent`: a `voice` sent with a managed SKU is kept when that SKU can speak it in the agent's language; otherwise the default applies.
 
 ## 2.24.1
