@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.25.1
+
 - `update_agent` and `update_agent_tool` carry `destructiveHint: true`: they overwrite the prompt, settings or a tool's endpoint in place.
 
 ## 2.25.0
