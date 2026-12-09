@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `update_agent` and `update_agent_tool` carry `destructiveHint: true`: they overwrite the prompt, settings or a tool's endpoint in place.
+
 ## 2.25.0
 
 - Plan names changed: Flagship is now Pro (English · Pro, Indic · Pro), Realtime Lite is now Realtime, and Hindi Standard is now Indic Standard. `list_managed_skus` and `get_agent` return the new names; prices and stacks are unchanged.
