@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `attach_number`, `register_number`, `reprocess_call`, `set_spend_alerts` and `import_campaign_contacts` carry `destructiveHint: true`: each replaces data that is there now.
+
 ## 2.25.1
 
 - `update_agent` and `update_agent_tool` carry `destructiveHint: true`: they overwrite the prompt, settings or a tool's endpoint in place.
