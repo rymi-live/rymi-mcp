@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 2.25.0
+
+- Plan names changed: Flagship is now Pro (English · Pro, Indic · Pro), Realtime Lite is now Realtime, and Hindi Standard is now Indic Standard. `list_managed_skus` and `get_agent` return the new names; prices and stacks are unchanged.
 - `list_managed_skus` returns each SKU's `tier`.
 - `create_agent`: a `voice` sent with a managed SKU is kept when that SKU can speak it in the agent's language; otherwise the default applies.
 
