@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Clearer descriptions for tools that sounded alike: `list_llm_options` returns the model catalog and `list_voices` is for picking a voice; `list_agent_changes` is the history of saved edits and `get_pending_publish` is a publish held for Rymi's review; `list_numbers` is numbers registered on Rymi and `list_telephony_numbers` is numbers in your own carrier account. Each names the other. Behaviour is unchanged.
 - `request_phone_line` takes `financial_services` and asks for it on Indian numbers. A yes is refused: those businesses need a 160-series number from their own carrier.
 - `attach_number`, `register_number`, `reprocess_call`, `set_spend_alerts` and `import_campaign_contacts` carry `destructiveHint: true`: each replaces data that is there now.
 

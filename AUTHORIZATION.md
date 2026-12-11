@@ -134,6 +134,26 @@ description is the only signal reaching the client's approval prompt. A
 `sensitive` tool MUST NOT be registered for a key lacking the `sensitive` scope —
 that is the real gate; the description is advisory.
 
+### 6.1 Directory scanners (Glama and similar)
+
+A directory that scores the server lists tools with the key its maintainer gives
+it, and scores what that key sees. A key with only `agents:read` sees 18 read
+tools, so Glama rated Completeness 2/5 on 2026-12-07: the descriptions mention
+`create_agent` and the listing has no lifecycle tools.
+
+Do not widen listing to fix this: the rule above stands, and
+`apps/api/test/mcpScopedKey.test.ts` holds it. Give the scanner a key whose
+scopes cover the tools you want scored, in a workspace that cannot spend:
+
+- A workspace with no agents, numbers or customer data, and a monthly spend cap
+  of `0` credits. Every call start then fails with `402`
+  `client_spend_cap_reached` (`apps/api/src/services/workspacePayer.ts`).
+- A workspace key (`rymi_ws_`), so it cannot reach another workspace.
+- No `numbers:write`: `activate_phone_line` charges credits outside the call path.
+
+Glama's checks run `tools/list` only and never call a tool (glama.ai/mcp/faq).
+Credentials live in the connector's Admin, Test Profile.
+
 ## 7. Target: OAuth install in Claude
 
 **Goal.** A user pastes `https://api.rymi.live/mcp` into Claude → *Add custom
