@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `request_phone_line` takes `financial_services` and asks for it on Indian numbers. A yes is refused: those businesses need a 160-series number from their own carrier.
 - `attach_number`, `register_number`, `reprocess_call`, `set_spend_alerts` and `import_campaign_contacts` carry `destructiveHint: true`: each replaces data that is there now.
 
 ## 2.25.1
