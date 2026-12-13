@@ -10,6 +10,7 @@ import {
     toolAnnotations,
     toolWidgetMeta,
     withWorkspaceParam,
+    OPS_SERVER_INSTRUCTIONS,
 } from '@rymi/ops-tools';
 import { withToolErrors } from './utils/errors.js';
 import pkg from '../package.json';
@@ -53,10 +54,13 @@ export async function createServer(
     // server still starts, with the read tools; the API checks each call anyway.
     const key = await readKeyScopes(rymi, options.retryDelaysMs ?? RETRY_DELAYS_MS);
 
-    const server = new McpServer({
-        name: 'rymi',
-        version: pkg.version,
-    });
+    const server = new McpServer(
+        {
+            name: 'rymi',
+            version: pkg.version,
+        },
+        { instructions: OPS_SERVER_INSTRUCTIONS },
+    );
 
     const isReadOnly = process.env.RYMI_MCP_READONLY === '1' || key === null;
 

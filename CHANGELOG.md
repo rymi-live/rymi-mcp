@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `get_campaign_results`: one row per person with their contact details, latest outcome, call summary and captured answers.
+- The server now sends instructions: before it creates or launches a call list, the assistant shows you the contact sheet, call script and results columns and waits for your yes.
+- `import_campaign_contacts` says that extra spreadsheet columns survive only under `custom_fields` in JSON rows.
+
 ## 2.26.0
 
 - Clearer descriptions for tools that sounded alike: `list_llm_options` returns the model catalog and `list_voices` is for picking a voice; `list_agent_changes` is the history of saved edits and `get_pending_publish` is a publish held for Rymi's review; `list_numbers` is numbers registered on Rymi and `list_telephony_numbers` is numbers in your own carrier account. Each names the other. Behaviour is unchanged.
