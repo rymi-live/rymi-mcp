@@ -1,6 +1,6 @@
 # @rymi/mcp
 
-## Unreleased
+## 2.27.0 - 2026-12-14
 
 - `get_campaign_results`: one row per person with their contact details, latest outcome, call summary and captured answers.
 - The server now sends instructions: before it creates or launches a call list, the assistant shows you the contact sheet, call script and results columns and waits for your yes.
