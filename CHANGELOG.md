@@ -1,5 +1,9 @@
 # @rymi/mcp
 
+## Unreleased
+
+- `register_number` takes `sip_trunk_id` to add a number on your own SIP trunk.
+
 ## 2.27.0 - 2026-12-14
 
 - `get_campaign_results`: one row per person with their contact details, latest outcome, call summary and captured answers.
