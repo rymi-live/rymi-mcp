@@ -116,7 +116,7 @@ A phone number needs your own carrier (Plivo, Twilio, Telnyx or Vonage) connecte
 </tr>
 <tr>
 <td><b>Insight</b></td>
-<td><code>get_usage_summary</code> (minutes-based) · <code>list_agent_templates</code> · <code>run_evals</code> · <code>run_eval_suite</code> · <code>list_eval_runs</code> · <code>get_eval_run</code></td>
+<td><code>get_usage_summary</code> (minutes-based) · <code>list_agent_templates</code> · <code>test_agent</code> · <code>run_evals</code> · <code>run_eval_suite</code> · <code>list_eval_runs</code> · <code>get_eval_run</code></td>
 </tr>
 <tr>
 <td><b>Calls</b> <sub>(read-only)</sub></td>
