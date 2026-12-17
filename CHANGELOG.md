@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.28.0 - 2026-12-18
+
 - `register_number` takes `sip_trunk_id` to add a number on your own SIP trunk.
 - `test_agent` tests an agent in text with a few everyday callers and returns a pass/fail list with reasons.
 
