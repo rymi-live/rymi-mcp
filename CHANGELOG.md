@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.29.0 - 2026-12-20
+
 - `clone_agent` takes `workspace_id` to copy an agent into another workspace (client) of the same account. You need Admin or Editor there.
 
 ## 2.28.0 - 2026-12-18
