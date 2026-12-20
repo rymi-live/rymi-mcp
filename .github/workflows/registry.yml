@@ -18,6 +18,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # npm accepts a publish before the version is readable, and the MCP Registry
+      # refuses a version it cannot read. Wait up to 10 minutes for it.
+      - name: Wait for npm to show the version
+        run: |
+          V="$(jq -r .version server.json)"
+          for _ in $(seq 60); do
+            if curl -fsS -o /dev/null "https://registry.npmjs.org/@rymi%2fmcp/$V"; then
+              echo "npm has $V"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::npm still does not show @rymi/mcp $V"
+          exit 1
+
       - name: Publish server.json
         run: |
           curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.24/mcp-publisher_linux_amd64.tar.gz | tar xz mcp-publisher
