@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `place_task_call` takes `require_notices`: the call is refused unless its greeting says an AI is calling and for whom, and a recorded call plays the recording notice.
+
 ## 2.30.0 - 2026-12-24
 
 - `update_agent` describes the greeting and voice per language settings (`advanced.languageGreetings`, `advanced.languageVoices`).
