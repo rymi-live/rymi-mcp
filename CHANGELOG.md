@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- `update_agent` describes the greeting and voice per language settings (`advanced.languageGreetings`, `advanced.languageVoices`).
+- `add_agent_tool` and `update_agent_tool` take `run_at_start` and `save_fields`: run a read-only API tool as the call starts and keep reply values as variables.
+- `add_agent_tool` and `update_agent_tool` take `failure_line`: what the agent says or does when the API tool errors or times out.
+- Knowledge shared by agents: `link_knowledge_source`, `unlink_knowledge_source` and `replace_knowledge_source` are new, `list_knowledge_sources` without `agent_id` lists the whole workspace, and `delete_knowledge_source` keeps a source other agents use.
+- `create_agent` treats `system_prompt` as the default way to write an agent: the text is used word for word. `persona` and `playbook` fields alone are written out as one prompt, which field updates rewrite until someone edits it. Send `prompt_mode: "builder"` for the old behaviour. The voice agent skill now teaches one well-structured prompt.
+- `list_calls` filters by date (`from`, `to`), duration, agent and phone number, and `status` takes several values.
+
 ## 2.29.0 - 2026-12-20
 
 - `clone_agent` takes `workspace_id` to copy an agent into another workspace (client) of the same account. You need Admin or Editor there.

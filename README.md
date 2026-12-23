@@ -112,7 +112,7 @@ A phone number needs your own carrier (Plivo, Twilio, Telnyx or Vonage) connecte
 </tr>
 <tr>
 <td><b>Knowledge & history</b></td>
-<td><code>list_knowledge_sources</code> · <code>add_knowledge_source</code> · <code>delete_knowledge_source</code> · <code>list_agent_changes</code> · <code>undo_agent_change</code></td>
+<td><code>list_knowledge_sources</code> · <code>add_knowledge_source</code> · <code>link_knowledge_source</code> · <code>unlink_knowledge_source</code> · <code>replace_knowledge_source</code> · <code>delete_knowledge_source</code> · <code>list_agent_changes</code> · <code>undo_agent_change</code></td>
 </tr>
 <tr>
 <td><b>Insight</b></td>
@@ -212,7 +212,7 @@ Cards follow the host's light or dark theme. See [Cards](https://docs.rymi.live/
 
 ## ⚙️ Configuring an agent
 
-`create_agent` and `update_agent` accept the full agent configuration surface. Start with `list_managed_skus`: when a SKU covers the agent's languages, create it with `agent_kind: "managed"` and `managed_sku_id` (or move an existing agent with `apply_managed_sku`), and the SKU locks the stack and price and sets a native default voice (`list_voices` with `managed_sku_id` lists the others it can use). `list_managed_skus` and `get_agent` describe a managed SKU by what it does, its languages and price, not by the models behind it. For a custom agent, call `preview_stack` for the models and `list_voices` for the voice.
+`create_agent` and `update_agent` accept the full agent configuration surface. Write the agent's instructions as one text in `system_prompt` and its greeting in `playbook.opener`; the agent follows the text word for word. Start with `list_managed_skus`: when a SKU covers the agent's languages, create it with `agent_kind: "managed"` and `managed_sku_id` (or move an existing agent with `apply_managed_sku`), and the SKU locks the stack and price and sets a native default voice (`list_voices` with `managed_sku_id` lists the others it can use). `list_managed_skus` and `get_agent` describe a managed SKU by what it does, its languages and price, not by the models behind it. For a custom agent, call `preview_stack` for the models and `list_voices` for the voice.
 
 <details>
 <summary><b>Configuration reference</b></summary>
