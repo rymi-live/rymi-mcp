@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.30.0 - 2026-12-24
+
 - `update_agent` describes the greeting and voice per language settings (`advanced.languageGreetings`, `advanced.languageVoices`).
 - `add_agent_tool` and `update_agent_tool` take `run_at_start` and `save_fields`: run a read-only API tool as the call starts and keep reply values as variables.
 - `add_agent_tool` and `update_agent_tool` take `failure_line`: what the agent says or does when the API tool errors or times out.
